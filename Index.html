@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIKRANT FIT &amp; CALM</title>
+<style>
+:root{--green:#176b50;--mint:#e8f5ee;--cream:#fffaf0;--ink:#20342d;--orange:#ef9b45}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#145b45,#3b9870);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(2rem,5vw,3rem)}header p{margin:6px 0 0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#fff;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button,.btn{border:0;border-radius:22px;padding:10px 16px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e5f1e9;color:var(--green)}button:hover{filter:brightness(.96)}
+main{max-width:1050px;margin:auto;padding:20px}
+.hero{background:var(--mint);border-radius:18px;padding:22px;margin:12px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:white;border-radius:16px;padding:18px;box-shadow:0 4px 14px #1b50300d;border:1px solid #e4eee7}
+.card h3{margin:0 0 8px;color:var(--green)}.tag{display:inline-block;background:#fff0d9;color:#7b4b12;border-radius:12px;padding:3px 9px;font-size:.85rem}
+section{margin:28px 0}h2{color:var(--green)}
+.small{font-size:.92rem;color:#53665d}.pose{font-size:2rem}
+.timer{font-size:2.2rem;font-weight:800;text-align:center;margin:12px}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+input,select,textarea{padding:10px;border:1px solid #cbd9cf;border-radius:10px;font:inherit;max-width:100%}
+.ai-box{background:#f1f7ff;border:1px solid #dce9fb;border-radius:16px;padding:18px}
+footer{text-align:center;padding:25px;background:#e8f2eb;color:#43594e;margin-top:30px}
+[hidden]{display:none!important}
+</style>
+
+<style>
+:root{--page:#fffaf0;--panel:#fff;--ink:#20342d;--accent:#176b50;--edge:#e6a23c}
+body{background:var(--page);color:var(--ink);transition:background .25s,color .25s}
+.card,.hero,.ai-box{border:2px solid transparent;border-image:linear-gradient(135deg,#16a36b,#f3b52b,#5b79db,#e56b9a) 1}
+body.dark{--page:#101b18;--panel:#192a24;--ink:#edf7f0;--accent:#78d5a4;--edge:#e9b85c}
+body.dark .card,body.dark .hero,body.dark .ai-box{background:var(--panel);color:var(--ink)}
+body.dark nav{background:#192a24}
+body.dark .small{color:#c1d2c8}
+.theme-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+.yoga-poster{width:100%;height:auto;border-radius:14px;cursor:zoom-in;border:3px solid #efb84c}
+.video-thumb{display:block;position:relative;max-width:760px;margin:12px auto;border-radius:16px;overflow:hidden;border:3px solid #e5a52e}
+.video-thumb img{display:block;width:100%;height:auto}
+.video-thumb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e62117;color:white;border-radius:14px;padding:12px 20px;font-weight:bold}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step-card{background:var(--panel);color:var(--ink);padding:14px;border:2px solid #35a66c;border-radius:15px}
+.step-card b{color:var(--accent)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-inner{background:var(--panel);color:var(--ink);padding:12px;border-radius:18px;max-width:94vw;max-height:92vh;overflow:auto;border:3px solid #e9b64c}
+.modal-inner img{display:block;max-width:100%;max-height:78vh;object-fit:contain}
+.modal-close{float:right}
+body.pop-small .modal-inner{max-width:520px}
+body.pop-medium .modal-inner{max-width:850px}
+body.pop-large .modal-inner{max-width:1200px}
+</style>
+
+
+<style>
+#activityCalendar button{border-radius:10px;padding:8px 2px;background:#edf5ef;color:#1c513c;min-width:0}
+#activityCalendar button.selected-day{outline:3px solid #e3a43b;background:#d7efdf}
+#activityCalendar button.has-activity:after{content:" •";color:#e27632;font-weight:bold}
+#activityCalendar .weekday{font-size:.78rem;text-align:center;font-weight:bold;padding:5px 0}
+.activity-row{border:1px solid #b9d8c5;border-left:5px solid #289466;border-radius:12px;padding:12px;margin:9px 0;background:var(--panel,#fff);color:var(--ink,#20342d)}
+.activity-row.done{opacity:.72;border-left-color:#8c9a91}
+.activity-row.done .activity-name{text-decoration:line-through}
+.activity-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.activity-actions button{padding:7px 12px}
+body.dark #activityCalendar button{background:#294238;color:#effaf2}
+</style>
+
+</head>
+<body>
+<header>
+  <h1>🧘 योग साथी | VIKRANT FIT &amp; CALM</h1>
+  <p>सीखें • अभ्यास करें • शांत रहें | Learn • Practice • Feel Calm</p>
+</header>
+<nav>
+  <button onclick="go('daily-activity')">📅 Daily Activity / दैनिक गतिविधि</button>
+  <button onclick="go('poses')">योग के प्रकार / Yoga Types</button>
+  <button onclick="go('surya-namaskar')">सूर्य नमस्कार / Surya Namaskar</button>
+  <button onclick="go('routine')">समय-सारणी / Schedule</button>
+  <button onclick="go('music')">संगीत / Music</button>
+  <button onclick="go('assistant')">AI योग सहायक / AI Helper</button>
+  <button class="secondary" onclick="toggleLanguage()">हिंदी / English</button>
+</nav>
+
+<div class="theme-tools">
+  <button class="secondary" onclick="setTheme('light')">☀️ White Theme / सफेद</button>
+  <button onclick="setTheme('dark')">🌙 Dark Theme / डार्क</button>
+  <button class="secondary" onclick="setPopup('small')">Popup S</button>
+  <button class="secondary" onclick="setPopup('medium')">Popup M</button>
+  <button class="secondary" onclick="setPopup('large')">Popup L</button>
+  <button onclick="toggleBgSound()" id="bgSoundBtn">♫ Background sound: OFF</button>
+</div>
+
+<main>
+
+<section id="daily-activity">
+  <h2>📅 Daily Activity Planner / दैनिक गतिविधि</h2>
+  <p class="small">हर तारीख के लिए अपना काम, शुरू और खत्म होने का समय, पूरा होने का टिक और नोट लिखें। तारीख पर क्लिक करने से उसी दिन की गतिविधियाँ दिखेंगी। / Add tasks, start/end times, completion ticks and notes for each date. Select a date to see that day's activities.</p>
+  <div class="card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <label for="activityDate"><b>तारीख चुनें / Select date</b></label>
+      <input type="date" id="activityDate">
+    </div>
+    <div id="calendarMonth" style="font-weight:bold;text-align:center;margin:14px 0 8px"></div>
+    <div id="activityCalendar" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px"></div>
+    <p class="small">कैलेंडर में तारीख चुनें। जिस दिन गतिविधि सेव है, उस दिन तारीख के नीचे • दिखेगा। / Select a calendar day. Dates with saved activities show a dot.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 id="activityFormTitle">नया काम जोड़ें / Add a task</h3>
+    <form id="activityForm" onsubmit="saveActivity(event)">
+      <label for="activityName">काम का नाम / Work name</label>
+      <input id="activityName" required maxlength="100" placeholder="जैसे: योग अभ्यास / e.g. Yoga practice" style="width:100%;margin:5px 0 12px">
+      <div class="grid">
+        <div><label for="activityStart">शुरू समय / Time in</label><input type="time" id="activityStart" style="width:100%;margin-top:5px"></div>
+        <div><label for="activityEnd">खत्म समय / Time out</label><input type="time" id="activityEnd" style="width:100%;margin-top:5px"></div>
+      </div>
+      <label for="activityNote" style="display:block;margin-top:12px">नोट / Written note</label>
+      <textarea id="activityNote" rows="2" maxlength="500" placeholder="काम के बारे में लिखें / Add a note" style="width:100%;margin:5px 0 12px"></textarea>
+      <div class="controls" style="justify-content:flex-start">
+        <button type="submit" id="activitySaveBtn">➕ Add / जोड़ें</button>
+        <button type="button" class="secondary" onclick="clearActivityForm()">Cancel / रद्द करें</button>
+      </div>
+      <input type="hidden" id="activityEditId">
+    </form>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 id="activityListTitle">आज की गतिविधियाँ / Activities for selected date</h3>
+    <div id="activityList" aria-live="polite"></div>
+  </div>
+</section>
+
+  <div class="hero">
+    <h2 data-hi="आपका छोटा योग साथी" data-en="Your friendly yoga companion">आपका छोटा योग साथी</h2>
+    <p data-hi="शुरुआत धीरे करें। आरामदायक जगह चुनें और शरीर की सुनें। दर्द, चक्कर या असहजता हो तो रुक जाएँ।" data-en="Start gently. Choose a comfortable space and listen to your body. Stop if you feel pain, dizziness, or discomfort.">शुरुआत धीरे करें। आरामदायक जगह चुनें और शरीर की सुनें। दर्द, चक्कर या असहजता हो तो रुक जाएँ।</p>
+  </div>
+
+  <section id="poses">
+    <h2 data-hi="योग के प्रकार और उनका उपयोग" data-en="Yoga types and their uses">योग के प्रकार और उनका उपयोग</h2>
+    <p class="small" data-hi="नीचे दिए गए आसन सामान्य जानकारी के लिए हैं। हर व्यक्ति के लिए प्रभाव अलग हो सकता है।" data-en="These poses are for general information. Effects can vary from person to person.">नीचे दिए गए आसन सामान्य जानकारी के लिए हैं। हर व्यक्ति के लिए प्रभाव अलग हो सकता है।</p>
+    <div class="grid">
+      <article class="card"><div class="pose">🌳</div><h3>वृक्षासन / Tree Pose</h3><p data-hi="उपयोग: संतुलन और एकाग्रता का अभ्यास।" data-en="Use: Practise balance and concentration.">उपयोग: संतुलन और एकाग्रता का अभ्यास।</p><p class="small" data-hi="तरीका: दीवार के पास खड़े होकर एक पैर को टखने या पिंडली के पास रखें। घुटने पर दबाव न दें।" data-en="How: Stand near a wall and place one foot by the ankle or calf. Do not press on the knee.">तरीका: दीवार के पास खड़े होकर एक पैर को टखने या पिंडली के पास रखें। घुटने पर दबाव न दें।</p><span class="tag">1 मिनट / 1 min</span></article>
+      <article class="card"><div class="pose">🐈</div><h3>मार्जरी-व्याघ्रासन / Cat-Cow</h3><p data-hi="उपयोग: रीढ़ को आराम से गतिशील करने का अभ्यास।" data-en="Use: Gently move and loosen the spine.">उपयोग: रीढ़ को आराम से गतिशील करने का अभ्यास।</p><p class="small" data-hi="तरीका: हाथ और घुटनों के सहारे रहें। सांस लेते हुए छाती हल्की आगे, छोड़ते हुए पीठ को आराम से गोल करें।" data-en="How: Start on hands and knees. Inhale and gently lift the chest; exhale and softly round the back.">तरीका: हाथ और घुटनों के सहारे रहें। सांस लेते हुए छाती हल्की आगे, छोड़ते हुए पीठ को आराम से गोल करें।</p><span class="tag">1–2 मिनट / 1–2 min</span></article>
+      <article class="card"><div class="pose">🧒</div><h3>बालासन / Child's Pose</h3><p data-hi="उपयोग: आराम और शांत सांस लेने का अभ्यास।" data-en="Use: Practise resting and calm breathing.">उपयोग: आराम और शांत सांस लेने का अभ्यास।</p><p class="small" data-hi="तरीका: घुटनों के बल बैठकर शरीर को आराम से आगे झुकाएँ। जरूरत हो तो तकिया लें।" data-en="How: Kneel and fold forward comfortably. Use a cushion if helpful.">तरीका: घुटनों के बल बैठकर शरीर को आराम से आगे झुकाएँ। जरूरत हो तो तकिया लें।</p><span class="tag">1–3 मिनट / 1–3 min</span></article>
+      <article class="card"><div class="pose">🪷</div><h3>सुखासन / Easy Pose</h3><p data-hi="उपयोग: शांत बैठने और ध्यान का अभ्यास।" data-en="Use: Practise seated stillness and mindfulness.">उपयोग: शांत बैठने और ध्यान का अभ्यास।</p><p class="small" data-hi="तरीका: आराम से बैठें, रीढ़ सहज रखें और सामान्य सांस पर ध्यान दें।" data-en="How: Sit comfortably, keep the spine natural, and notice your normal breathing.">तरीका: आराम से बैठें, रीढ़ सहज रखें और सामान्य सांस पर ध्यान दें।</p><span class="tag">2 मिनट / 2 min</span></article>
+      <article class="card"><div class="pose">🌉</div><h3>सेतुबंधासन / Bridge Pose</h3><p data-hi="उपयोग: हल्की ताकत और गतिशीलता का अभ्यास।" data-en="Use: Practise gentle strength and mobility.">उपयोग: हल्की ताकत और गतिशीलता का अभ्यास।</p><p class="small" data-hi="तरीका: पीठ के बल लेटें, घुटने मोड़ें और आरामदायक सीमा तक कूल्हे उठाएँ।" data-en="How: Lie on your back, bend your knees, and lift your hips only as far as comfortable.">तरीका: पीठ के बल लेटें, घुटने मोड़ें और आरामदायक सीमा तक कूल्हे उठाएँ।">तरीका: पीठ के बल लेटें, घुटने मोड़ें और आरामदायक सीमा तक कूल्हे उठाएँ।</p><span class="tag">3–5 सांस / 3–5 breaths</span></article>
+      <article class="card"><div class="pose">🛌</div><h3>शवासन / Relaxation Pose</h3><p data-hi="उपयोग: अभ्यास के बाद शरीर को आराम देना।" data-en="Use: Rest after your practice.">उपयोग: अभ्यास के बाद शरीर को आराम देना।</p><p class="small" data-hi="तरीका: पीठ के बल आराम से लेटें और सामान्य सांस लें।" data-en="How: Lie comfortably on your back and breathe naturally.">तरीका: पीठ के बल आराम से लेटें और सामान्य सांस लें।</p><span class="tag">3–5 मिनट / 3–5 min</span></article>
+    </div>
+  </section>
+
+
+
+<section id="surya-namaskar">
+  <h2>सूर्य नमस्कार / Surya Namaskar – 12 Steps</h2>
+  <p>सूर्य नमस्कार एक क्रम में किए जाने वाले 12 योग आसनों का अभ्यास है। यह शरीर की गतिशीलता, संतुलन और सामान्य फिटनेस का अभ्यास करने में मदद कर सकता है। इसे धीरे और आराम से करें। / Surya Namaskar is a flowing sequence of 12 yoga postures. It can help practise mobility, balance and general fitness. Move slowly and comfortably.</p>
+  <div class="card">
+    <img class="yoga-poster" src="surya_namaskar_12_steps.png" alt="Surya Namaskar 12 steps poster in Hindi and English" onclick="openPoster()">
+    <p class="small">पोस्टर को बड़ा देखने के लिए फोटो पर क्लिक करें। / Tap the poster to view it larger.</p>
+    <div class="controls"><button onclick="openPoster()">Open large photo / बड़ी फोटो देखें</button></div>
+  </div>
+  <h3>12 चरणों का आसान परिचय / Simple explanation of the 12 steps</h3>
+  <div class="step-grid">
+    <article class="step-card"><b>1. प्रणामासन / Pranamasana</b><p>सीधे खड़े होकर हथेलियाँ छाती के सामने जोड़ें। / Stand comfortably and bring palms together at the chest.</p></article>
+    <article class="step-card"><b>2. हस्त उत्तानासन / Raised Arms</b><p>सांस लेते हुए हाथ ऊपर उठाएँ; कमर को जोर से पीछे न मोड़ें। / Inhale and raise arms; avoid forcing a backbend.</p></article>
+    <article class="step-card"><b>3. पादहस्तासन / Forward Fold</b><p>सांस छोड़ते हुए आराम से आगे झुकें; घुटने जरूरत हो तो मोड़ें। / Exhale and fold gently; bend knees if needed.</p></article>
+    <article class="step-card"><b>4. अश्व संचालनासन / Low Lunge</b><p>एक पैर पीछे ले जाएँ और संतुलन बनाएँ। / Step one foot back and keep balance.</p></article>
+    <article class="step-card"><b>5. दंडासन / Plank</b><p>दूसरा पैर पीछे ले जाकर शरीर को सहज सीध में रखें। / Step the other foot back and keep a comfortable straight line.</p></article>
+    <article class="step-card"><b>6. अष्टांग नमस्कार / Eight-point Salute</b><p>घुटने नीचे रखें; यह चरण कठिन लगे तो घुटनों के सहारे आराम करें। / Lower knees; modify or rest if this feels difficult.</p></article>
+    <article class="step-card"><b>7. भुजंगासन / Cobra</b><p>छाती को हल्का उठाएँ; कंधों और पीठ पर दबाव न डालें। / Lift the chest gently without straining shoulders or back.</p></article>
+    <article class="step-card"><b>8. पर्वतासन / Mountain Pose</b><p>कूल्हों को आराम से ऊपर-पीछे ले जाएँ; घुटने मोड़ सकते हैं। / Lift hips up and back; knees may stay bent.</p></article>
+    <article class="step-card"><b>9. अश्व संचालनासन / Low Lunge</b><p>आगे वाला पैर हाथों के बीच लाएँ; जरूरत पर हाथों को सहारा दें। / Bring the front foot forward between hands; use support if needed.</p></article>
+    <article class="step-card"><b>10. पादहस्तासन / Forward Fold</b><p>दूसरा पैर आगे लाएँ और आराम से झुकें। / Bring the other foot forward and fold comfortably.</p></article>
+    <article class="step-card"><b>11. हस्त उत्तानासन / Raised Arms</b><p>धीरे ऊपर उठें और हाथ ऊपर ले जाएँ। / Rise slowly and reach arms overhead.</p></article>
+    <article class="step-card"><b>12. प्रणामासन / Prayer Pose</b><p>हाथ छाती के सामने जोड़कर सामान्य सांस लें। / Bring palms to chest and breathe naturally.</p></article>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>🎬 वीडियो से सीखें / Learn with a video</h3>
+    <a class="video-thumb" href="https://www.youtube.com/watch?v=IKzkc3FWx7g" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/IKzkc3FWx7g/hqdefault.jpg" alt="YouTube thumbnail: Surya Namaskar beginner tutorial">
+      <span>▶ PLAY VIDEO</span>
+    </a>
+    <p><b>सूर्य नमस्कार – शुरुआती लोगों के लिए / Surya Namaskar – Beginners</b></p>
+    <p><a href="https://www.youtube.com/watch?v=IKzkc3FWx7g" target="_blank" rel="noopener">Open YouTube video / YouTube पर वीडियो खोलें</a></p>
+    <p class="small">YouTube thumbnail इंटरनेट से लोड होगा। वीडियो देखने के लिए इंटरनेट जरूरी है। / The thumbnail loads from YouTube. Internet is required to watch the video.</p>
+  </div>
+  <div class="card">
+    <h3>कितनी देर करें? / Practice time</h3>
+    <p>शुरुआत में केवल आरामदायक गति से कुछ चरण सीखें और बीच में विराम लें। पूरे क्रम या राउंड की संख्या बढ़ाने की जल्दी न करें। / At first, learn a few steps at a comfortable pace and take breaks. There is no need to rush through the full sequence or increase rounds.</p>
+    <p class="small">दर्द, चक्कर, सांस फूलना या असहजता हो तो तुरंत रुकें। चोट, स्वास्थ्य समस्या या संतुलन की परेशानी हो तो अभिभावक/स्वास्थ्य विशेषज्ञ और योग्य योग शिक्षक से सलाह लें। / Stop if you feel pain, dizziness, unusual breathlessness or discomfort. Ask a trusted adult, health professional and qualified yoga teacher if you have an injury or health concern.</p>
+  </div>
+</section>
+
+  <section id="goal-guide">
+    <h2>किस उद्देश्य के लिए कौन-सा योग? / Which yoga for which goal?</h2>
+    <div class="card" style="padding:10px">
+      <img src="a_bright_infographic_poster_with_a_clean_white_and.png"
+           alt="Six yoga poses with Hindi and English labels"
+           style="display:block;width:100%;height:auto;border-radius:12px">
+      <p class="small">चित्र: छह आसान योग मुद्राएँ और उनके सामान्य अभ्यास-लक्ष्य। / Image: six gentle yoga poses and their general practice goals.</p>
+    </div>
+    <div class="grid" style="margin-top:15px">
+      <article class="card"><h3>⚖️ संतुलन / Balance</h3><b>वृक्षासन / Tree Pose</b><p>एक पैर पर संतुलन का अभ्यास और ध्यान केंद्रित करना। / Practises steady balance and focus.</p></article>
+      <article class="card"><h3>↔️ रीढ़ की गतिशीलता / Spine mobility</h3><b>मार्जरी-व्याघ्रासन / Cat-Cow</b><p>पीठ को आरामदायक सीमा में धीरे-धीरे चलाना। / Gently moves the back through a comfortable range.</p></article>
+      <article class="card"><h3>🌿 आराम / Relaxation</h3><b>बालासन / Child's Pose</b><p>शांत विराम और आराम के लिए। / A resting pause for relaxation.</p></article>
+      <article class="card"><h3>🧘 ध्यान / Calm focus</h3><b>सुखासन / Easy Seat</b><p>आराम से बैठकर ध्यान और सामान्य सांस पर ध्यान देना। / Comfortable sitting for mindfulness and natural breathing.</p></article>
+      <article class="card"><h3>💪 हल्की ताकत / Gentle strength</h3><b>सेतुबंधासन / Bridge Pose</b><p>शरीर को नियंत्रित तरीके से उठाने का हल्का अभ्यास। / A gentle controlled lifting movement.</p></article>
+      <article class="card"><h3>🧍 मुद्रा जागरूकता / Posture awareness</h3><b>ताड़ासन / Mountain Pose</b><p>सीधे और सहज खड़े होने की जागरूकता। / Builds awareness of standing comfortably upright.</p></article>
+    </div>
+    <p class="small">सुरक्षा: दर्द, चक्कर या असहजता हो तो रुकें। चोट, स्वास्थ्य समस्या या किसी विशेष जरूरत में योग्य योग प्रशिक्षक/स्वास्थ्य विशेषज्ञ से सलाह लें। योग किसी बीमारी का इलाज नहीं है।<br>Safety: Stop if you feel pain, dizziness, or discomfort. If you have an injury or health concern, ask a qualified instructor or health professional. Yoga is not a cure for disease.</p>
+  </section>
+
+  <section id="routine">
+    <h2 data-hi="10 मिनट की आसान योग समय-सारणी" data-en="Simple 10-minute yoga schedule">10 मिनट की आसान योग समय-सारणी</h2>
+    <div class="card">
+      <ol>
+        <li>धीमी सामान्य सांस — 1 मिनट / Gentle breathing — 1 min</li>
+        <li>Cat-Cow — 2 मिनट</li><li>Child's Pose — 2 मिनट</li>
+        <li>Tree Pose — दोनों ओर 1 मिनट / each side</li><li>Easy Pose — 1 मिनट</li>
+        <li>Relaxation — 2 मिनट</li>
+      </ol>
+      <p class="small" data-hi="यह एक हल्का उदाहरण है, चिकित्सकीय योजना नहीं। अपनी सुविधा के अनुसार समय कम करें या विराम लें।" data-en="This is a gentle example, not a medical plan. Shorten the time or rest whenever needed.">यह एक हल्का उदाहरण है, चिकित्सकीय योजना नहीं। अपनी सुविधा के अनुसार समय कम करें या विराम लें।</p>
+      <label for="minutes">टाइमर मिनट / Timer minutes:</label>
+      <input id="minutes" type="number" min="1" max="60" value="2" style="width:85px">
+      <div class="timer" id="clock">02:00</div>
+      <div class="controls"><button onclick="startTimer()">शुरू / Start</button><button class="secondary" onclick="pauseTimer()">रोकें / Pause</button><button class="secondary" onclick="resetTimer()">रीसेट / Reset</button></div>
+    </div>
+  </section>
+
+  <section id="music">
+    <h2 data-hi="अपना संगीत या गाना चलाएँ" data-en="Play your music or song">अपना संगीत या गाना चलाएँ</h2>
+    <div class="card">
+      <p data-hi="अपने फोन या कंप्यूटर से ऑडियो फाइल चुनें। गाना आपके डिवाइस पर ही चलेगा।" data-en="Choose an audio file from your phone or computer. It plays locally on your device.">अपने फोन या कंप्यूटर से ऑडियो फाइल चुनें। गाना आपके डिवाइस पर ही चलेगा।</p>
+      <input id="songFile" type="file" accept="audio/*">
+      <audio id="audioPlayer" controls style="display:block;width:100%;margin-top:14px"></audio>
+      <p class="small" data-hi="वेबसाइट में कोई कॉपीराइट गाना शामिल नहीं है। अपनी वैध ऑडियो फाइल इस्तेमाल करें।" data-en="No copyrighted song is bundled with this website. Use an audio file you have the right to play.">वेबसाइट में कोई कॉपीराइट गाना शामिल नहीं है। अपनी वैध ऑडियो फाइल इस्तेमाल करें।</p>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <h2>AI योग सहायक / AI Yoga Helper</h2>
+    <div class="ai-box">
+      <p data-hi="अपना लक्ष्य लिखें। यह छोटा demo सामान्य सुझाव देगा; यह असली डॉक्टर या प्रशिक्षक का विकल्प नहीं है।" data-en="Type your goal. This small demo gives general suggestions; it is not a substitute for a doctor or qualified instructor.">अपना लक्ष्य लिखें। यह छोटा demo सामान्य सुझाव देगा; यह असली डॉक्टर या प्रशिक्षक का विकल्प नहीं है।</p>
+      <input id="goal" type="text" placeholder="जैसे: आराम, संतुलन, शुरुआत / e.g. relaxation, balance" style="width:min(100%,520px)">
+      <button onclick="askAI()">सुझाव पाएँ / Get suggestion</button>
+      <p id="answer" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer>योग को आराम से करें। नियमितता से अधिक जरूरी है सुरक्षा।<br>Practise gently. Safety matters more than intensity.</footer>
+
+<div class="modal" id="posterModal" onclick="if(event.target===this)closePoster()">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closePoster()">✕ Close</button>
+    <img src="surya_namaskar_12_steps.png" alt="Large Surya Namaskar poster">
+  </div>
+</div>
+
+<script>
+
+function setTheme(theme){document.body.classList.toggle('dark',theme==='dark');}
+function setPopup(size){document.body.classList.remove('pop-small','pop-medium','pop-large');document.body.classList.add('pop-'+size);}
+function openPoster(){document.getElementById('posterModal').classList.add('open');}
+function closePoster(){document.getElementById('posterModal').classList.remove('open');}
+let bgAudioContext=null,bgOscillators=[],bgPlaying=false;
+function toggleBgSound(){
+  const btn=document.getElementById('bgSoundBtn');
+  if(bgPlaying){
+    bgOscillators.forEach(o=>{try{o.stop()}catch(e){}});
+    bgOscillators=[];bgPlaying=false;btn.textContent='♫ Background sound: OFF';return;
+  }
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){btn.textContent='Audio not supported';return;}
+  bgAudioContext=bgAudioContext||new AC();
+  if(bgAudioContext.state==='suspended')bgAudioContext.resume();
+  [174.61,220].forEach((freq,i)=>{
+    const osc=bgAudioContext.createOscillator(),gain=bgAudioContext.createGain();
+    osc.type='sine';osc.frequency.value=freq;gain.gain.value=i===0?0.018:0.012;
+    osc.connect(gain);gain.connect(bgAudioContext.destination);osc.start();bgOscillators.push(osc);
+  });
+  bgPlaying=true;btn.textContent='♫ Background sound: ON (click to stop)';
+}
+
+
+// Daily Activity Planner: data stays in this browser using localStorage.
+const ACTIVITY_STORE_KEY = 'yogaSaathiDailyActivitiesV1';
+let activityItems = [];
+let selectedActivityDate = new Date().toISOString().slice(0,10);
+let calendarMonthDate = new Date();
+
+function loadActivities(){
+  try{activityItems = JSON.parse(localStorage.getItem(ACTIVITY_STORE_KEY) || '[]');}
+  catch(e){activityItems=[];}
+}
+function persistActivities(){
+  try{localStorage.setItem(ACTIVITY_STORE_KEY, JSON.stringify(activityItems));}
+  catch(e){alert('Could not save activities in this browser.');}
+}
+function dateLabel(iso){
+  if(!iso) return '';
+  const d=new Date(iso+'T12:00:00');
+  return d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+}
+function chooseActivityDate(iso){
+  selectedActivityDate=iso;
+  document.getElementById('activityDate').value=iso;
+  const d=new Date(iso+'T12:00:00');
+  calendarMonthDate=new Date(d.getFullYear(),d.getMonth(),1);
+  renderActivityCalendar();
+  renderActivities();
+  clearActivityForm();
+}
+function renderActivityCalendar(){
+  const host=document.getElementById('activityCalendar');
+  const title=document.getElementById('calendarMonth');
+  if(!host||!title)return;
+  const y=calendarMonthDate.getFullYear(),m=calendarMonthDate.getMonth();
+  title.innerHTML='';
+  const prev=document.createElement('button');prev.className='secondary';prev.textContent='‹';
+  prev.onclick=()=>{calendarMonthDate=new Date(y,m-1,1);renderActivityCalendar();};
+  const next=document.createElement('button');next.className='secondary';next.textContent='›';
+  next.onclick=()=>{calendarMonthDate=new Date(y,m+1,1);renderActivityCalendar();};
+  const label=document.createElement('span');label.textContent=calendarMonthDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const head=document.createElement('div');head.style.cssText='display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin-bottom:5px';
+  head.append(prev,label,next);host.append(head);
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(day=>{
+    const el=document.createElement('div');el.className='weekday';el.textContent=day;host.append(el);
+  });
+  const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const blank=document.createElement('div');host.append(blank);}
+  for(let day=1;day<=count;day++){
+    const iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+    const b=document.createElement('button');b.type='button';b.textContent=day;
+    if(iso===selectedActivityDate)b.classList.add('selected-day');
+    if(activityItems.some(a=>a.date===iso))b.classList.add('has-activity');
+    b.title='Show activities for '+iso;b.onclick=()=>chooseActivityDate(iso);
+    host.append(b);
+  }
+}
+function clearActivityForm(){
+  const form=document.getElementById('activityForm');if(!form)return;
+  form.reset();document.getElementById('activityEditId').value='';
+  document.getElementById('activityFormTitle').textContent='नया काम जोड़ें / Add a task';
+  document.getElementById('activitySaveBtn').textContent='➕ Add / जोड़ें';
+}
+function saveActivity(event){
+  event.preventDefault();
+  const name=document.getElementById('activityName').value.trim();
+  if(!name)return;
+  const id=document.getElementById('activityEditId').value;
+  const item={id:id||('act_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
+    date:selectedActivityDate,name,
+    start:document.getElementById('activityStart').value,
+    end:document.getElementById('activityEnd').value,
+    note:document.getElementById('activityNote').value.trim(),
+    done:id?(activityItems.find(a=>a.id===id)?.done||false):false};
+  if(id){activityItems=activityItems.map(a=>a.id===id?item:a);}
+  else{activityItems.push(item);}
+  persistActivities();clearActivityForm();renderActivityCalendar();renderActivities();
+}
+function editActivity(id){
+  const a=activityItems.find(x=>x.id===id);if(!a)return;
+  document.getElementById('activityName').value=a.name;
+  document.getElementById('activityStart').value=a.start||'';
+  document.getElementById('activityEnd').value=a.end||'';
+  document.getElementById('activityNote').value=a.note||'';
+  document.getElementById('activityEditId').value=a.id;
+  document.getElementById('activityFormTitle').textContent='काम एडिट करें / Edit task';
+  document.getElementById('activitySaveBtn').textContent='💾 Update / अपडेट';
+  document.getElementById('activityForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function toggleActivityDone(id,checked){
+  const a=activityItems.find(x=>x.id===id);if(!a)return;
+  a.done=checked;persistActivities();renderActivities();renderActivityCalendar();
+}
+function deleteActivity(id){
+  if(!confirm('इस गतिविधि को हटाएँ? / Delete this activity?'))return;
+  activityItems=activityItems.filter(a=>a.id!==id);
+  persistActivities();renderActivities();renderActivityCalendar();
+}
+function renderActivities(){
+  const list=document.getElementById('activityList');if(!list)return;
+  document.getElementById('activityListTitle').textContent='Activities for '+dateLabel(selectedActivityDate)+' / '+selectedActivityDate;
+  list.innerHTML='';
+  const rows=activityItems.filter(a=>a.date===selectedActivityDate).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+  if(!rows.length){list.innerHTML='<p class="small">इस तारीख के लिए अभी कोई काम नहीं है। ऊपर फॉर्म से नया काम जोड़ें। / No activities for this date yet. Add one using the form above.</p>';return;}
+  rows.forEach(a=>{
+    const row=document.createElement('div');row.className='activity-row'+(a.done?' done':'');
+    const name=document.createElement('div');name.className='activity-name';name.style.fontWeight='bold';name.textContent=a.name;row.append(name);
+    const time=document.createElement('div');time.className='small';
+    time.textContent='Time in: '+(a.start||'—')+'   |   Time out: '+(a.end||'—');row.append(time);
+    if(a.note){const note=document.createElement('p');note.style.margin='6px 0';note.textContent=a.note;row.append(note);}
+    const actions=document.createElement('div');actions.className='activity-actions';
+    const label=document.createElement('label');label.style.cssText='display:flex;gap:6px;align-items:center;margin-right:6px';
+    const tick=document.createElement('input');tick.type='checkbox';tick.checked=!!a.done;tick.onchange=()=>toggleActivityDone(a.id,tick.checked);
+    label.append(tick,document.createTextNode('Done / पूरा'));actions.append(label);
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='✏️ Edit';edit.onclick=()=>editActivity(a.id);actions.append(edit);
+    const del=document.createElement('button');del.style.background='#b83b3b';del.textContent='🗑 Delete';del.onclick=()=>deleteActivity(a.id);actions.append(del);
+    row.append(actions);list.append(row);
+  });
+}
+function initDailyActivity(){
+  loadActivities();
+  const dateInput=document.getElementById('activityDate');if(!dateInput)return;
+  dateInput.value=selectedActivityDate;
+  dateInput.addEventListener('change',()=>chooseActivityDate(dateInput.value));
+  renderActivityCalendar();renderActivities();
+}
+
+let lang='hi', remaining=120, timer=null;
+function toggleLanguage(){
+  lang=lang==='hi'?'en':'hi';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-hi]').forEach(el=>el.textContent=el.dataset[lang]);
+  document.querySelector('nav button:last-child').textContent=lang==='hi'?'हिंदी / English':'English / हिंदी';
+  document.getElementById('goal').placeholder=lang==='hi'?'जैसे: आराम, संतुलन, शुरुआत':'e.g. relaxation, balance, beginner';
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function showTime(){
+  let m=Math.floor(remaining/60),s=remaining%60;
+  document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function startTimer(){
+  if(timer) return;
+  if(remaining<=0) remaining=Math.max(1,Math.min(60,Number(document.getElementById('minutes').value)||2))*60;
+  timer=setInterval(()=>{remaining--;showTime();
+initDailyActivity();if(remaining<=0){clearInterval(timer);timer=null;alert(lang==='hi'?'समय पूरा हुआ! आराम करें।':'Time is up! Take a rest.');}},1000);
+}
+function pauseTimer(){clearInterval(timer);timer=null;}
+function resetTimer(){pauseTimer();remaining=Math.max(1,Math.min(60,Number(document.getElementById('minutes').value)||2))*60;showTime();}
+document.getElementById('minutes').addEventListener('change',resetTimer);
+document.getElementById('songFile').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(file){const player=document.getElementById('audioPlayer');player.src=URL.createObjectURL(file);player.load();}
+});
+function askAI(){
+  const q=document.getElementById('goal').value.toLowerCase();
+  let hi='शुरुआत के लिए 2 मिनट सुखासन में सामान्य सांस पर ध्यान दें, फिर आराम करें।';
+  let en='For a gentle start, sit in Easy Pose for 2 minutes and notice your natural breathing, then rest.';
+  if(/balance|संतुलन/.test(q)){hi='दीवार के पास वृक्षासन का आसान रूप आज़माएँ। दोनों ओर थोड़ी देर करें और जरूरत पर सहारा लें।';en='Try a supported Tree Pose near a wall. Practise briefly on each side and use support as needed.';}
+  else if(/relax|आराम|stress|तनाव/.test(q)){hi='बालासन या शवासन में आराम से 1–3 मिनट बिताएँ। सांस को जबरदस्ती न बदलें।';en='Rest in Child’s Pose or Relaxation Pose for 1–3 minutes. Do not force your breathing.';}
+  else if(/begin|शुरू|शुरुआत/.test(q)){hi='Cat-Cow की धीमी और आरामदायक गति से शुरुआत करें, फिर शवासन करें।';en='Start with slow, comfortable Cat-Cow movements, then rest in Relaxation Pose.';}
+  document.getElementById('answer').textContent=lang==='hi'?hi:en;
+}
+showTime();
+</script>
+</body>
+</html>
